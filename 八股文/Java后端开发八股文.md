@@ -5,14 +5,6 @@
 > [!question]- 答案（先默背，再展开）
 > **一句话**：`==` 比地址或基本类型值，equals 默认同 `==`，但 String/包装类/集合重写成比内容。
 >
-> **骨架**
->
-> 1. `==`：基本类型比数值，引用类型比是否同一对象
-> 2. equals：Object 原始实现就是 this `==` obj
-> 3. 重写后按业务字段比较内容
-> 4. 判「同一对象」用 `==`，判「值相等」用 equals
-> 5. 常量写前面：`"abc".equals(s)` 防 NPE
->
 > **细节**
 >
 > - `==`：基本类型比数值，引用类型比是否指向同一个对象
@@ -31,15 +23,6 @@
 
 > [!question]- 答案（先默背，再展开）
 > **一句话**：equals 相等则 hashCode 必须相等，故两者必须一起重写；只重写一个会让哈希容器行为错乱。
->
-> **骨架**
->
-> 1. 三条契约：自反、对称、传递
-> 2. equals 相等 → hashCode 相等（必要不充分）
-> 3. 只重写 equals：哈希不同落不同桶，get 取不出
-> 4. 只重写 hashCode：默认 equals 比地址，容器里逻辑重复
-> 5. 生成：IDE / Lombok `@EqualsAndHashCode` / record
-> 6. 字段：参与 equals 的必须参与 hashCode，可变字段别参与
 >
 > **细节**
 >
@@ -60,14 +43,6 @@
 > [!question]- 答案（先默背，再展开）
 > **一句话**：为了线程安全、可安全共享、哈希值可缓存、支撑字符串常量池，让 String 能像常量一样到处传递而无需拷贝。
 >
-> **骨架**
->
-> 1. 实现：String 类 final，char[]（JDK 9 起 byte[] + coder）也 final 且不外露
-> 2. 线程安全：状态不可变，多线程读无竞态
-> 3. 哈希缓存：hash 首次算后缓存，最理想的 HashMap key
-> 4. 常量池：字面量复用同一实例，`"a"+"b"` 编译期折叠
-> 5. 安全：类加载、网络地址、连接串传入后不会被篡改
->
 > **细节**
 >
 > - 实现手段：String 类 final，内部 char[]（JDK 9 起改为 byte[] + coder 压缩存储）也是 final 且不对外暴露
@@ -86,14 +61,6 @@
 
 > [!question]- 答案（先默背，再展开）
 > **一句话**：少量拼接用 String，单线程大量拼接用 StringBuilder，多线程共享缓冲区才用 StringBuffer。
->
-> **骨架**
->
-> 1. String 不可变，每次拼接产生新对象
-> 2. StringBuilder 可变、线程不安全、最快
-> 3. StringBuffer 可变、synchronized 安全、性能中等
-> 4. 循环里 `s += i` 是 O(n²) 的对象分配
-> 5. 预判容量：`new StringBuilder(64)` 减少扩容拷贝
 >
 > **细节**
 >
@@ -117,16 +84,6 @@
 > [!question]- 答案（先默背，再展开）
 > **一句话**：8 函数式（Lambda/Stream/Optional），17 密封类 + record，21 虚拟线程 + 分代 ZGC。
 >
-> **骨架**
->
-> 1. Java 8：Stream 惰性求值 + 短路，Optional 治 NPE
-> 2. Java 8 其余：新日期 API、接口默认方法、CompletableFuture
-> 3. Java 11：var、HttpClient、`String.strip/isBlank`
-> 4. Java 17：sealed、record、instanceof 模式匹配、文本块、ZGC 转正
-> 5. Java 21：虚拟线程由 JVM 调度到少量载体线程
-> 6. Java 21 其余：switch 模式匹配、record 模式、分代 ZGC、顺序集合
-> 7. 面试口径：讲项目用 21 + 虚拟线程的适用边界
->
 > **细节**
 >
 > - Java 8：最重要的分水岭。Stream 惰性求值 + 短路、Optional 治 NPE、LocalDate/LocalDateTime 替换 Date、CompletableFuture
@@ -148,15 +105,6 @@ record 是语言级 final 类，自动生成全参构造、访问器（`x()` 而
 > [!question]- 答案（先默背，再展开）
 > **一句话**：ArrayList 查 O(1)、中间增删贵；LinkedList 头尾 O(1)、查慢；实际默认用 ArrayList。
 >
-> **骨架**
->
-> 1. ArrayList：`Object[] elementData`，内存连续、CPU 缓存友好
-> 2. LinkedList：`Node{item, prev, next}`，多两指针、缓存不友好
-> 3. 插入 O(1) 的前提是先 O(n) 找到位置
-> 4. 只有 ListIterator 遍历中频繁增删才选 LinkedList
-> 5. 内存：每元素多约 24 字节，1 万个多占约 240KB
-> 6. FIFO 队列用 ArrayDeque，比 LinkedList 快
->
 > **细节**
 >
 > - ArrayList：`Object[] elementData`，内存连续，CPU 缓存友好，`get(i)` 直接下标寻址
@@ -175,14 +123,6 @@ record 是语言级 final 类，自动生成全参构造、访问器（`x()` 而
 
 > [!question]- 答案（先默背，再展开）
 > **一句话**：默认懒加载 10，满了按 1.5 倍扩容，用 `Arrays.copyOf` 拷贝到新数组，删除不缩容。
->
-> **骨架**
->
-> 1. 触发点：`size + 1 > elementData.length` 时调 `grow()`
-> 2. 1.5 倍是空间与拷贝次数的折中（HashMap 是 2 倍，因容量要 2 的幂）
-> 3. 均摊：追加 n 个总拷贝约 2n，均摊 O(1)
-> 4. 优化：`new ArrayList<>(expectedSize)` 避免多次扩容
-> 5. 删除不缩容，要缩容手动 `trimToSize()`
 >
 > **细节**
 >
@@ -204,15 +144,6 @@ record 是语言级 final 类，自动生成全参构造、访问器（`x()` 而
 > [!question]- 答案（先默背，再展开）
 > **一句话**：数组 + 链表 + 红黑树：链长 ≥ 8 且容量 ≥ 64 树化，树节点 ≤ 6 退化回链表。
 >
-> **骨架**
->
-> 1. 数组：`Node<K,V>[] table`，长度始终是 2 的幂，默认 16
-> 2. 链表：Node 带 hash、key、value、next
-> 3. 红黑树：查找 O(n) 降到 O(log n)，防哈希碰撞攻击
-> 4. 阈值 8：泊松分布下链长到 8 的概率约 0.00000006
-> 5. 退化 6 而非 7：留缓冲，避免 7/8 之间反复抖动
-> 6. JDK 7 头插法可成环 → JDK 8 改尾插 + 红黑树
->
 > **细节**
 >
 > - 数组：`Node<K,V>[] table`，长度始终是 2 的幂，默认 16
@@ -232,16 +163,6 @@ record 是语言级 final 类，自动生成全参构造、访问器（`x()` 而
 
 > [!question]- 答案（先默背，再展开）
 > **一句话**：先扰动哈希定桶，桶空直接放，否则覆盖/树插/尾插，链长 8 树化，size 超阈值扩容。
->
-> **骨架**
->
-> 1. 扰动：`(h = key.hashCode()) ^ (h >>> 16)`
-> 2. 数组为空先 `resize()` 初始化
-> 3. 定桶 `(n-1) & hash`，桶空直接放
-> 4. 桶不空：hash 相等且 equals 则覆盖 value
-> 5. 树节点走红黑树插入，否则链表尾插
-> 6. 链长到 8 尝试树化
-> 7. `++size > threshold` 则扩容
 >
 > **细节**
 >
@@ -263,14 +184,6 @@ record 是语言级 final 类，自动生成全参构造、访问器（`x()` 而
 > [!question]- 答案（先默背，再展开）
 > **一句话**：0.75 负载因子超阈值就翻倍扩容；容量取 2 的幂才能用 `(n-1) & hash` 代替取模。
 >
-> **骨架**
->
-> 1. 阈值 = capacity × loadFactor，默认 16 × 0.75 = 12
-> 2. 0.75 折中：太小浪费空间，太大冲突变多、查询变慢
-> 3. 1.8 优化：看 `hash & oldCap` 拆低位链/高位链，不 rehash
-> 4. `tableSizeFor` 向上取 2 的幂（传 10 得 16）
-> 5. 扩容 O(n)，预估容量用 `(expectedSize / 0.75) + 1`
->
 > **细节**
 >
 > - 负载因子 0.75，元素数超过 容量 × 0.75 就扩容为原容量 2 倍，然后把旧数组元素重新分布到新数组
@@ -291,14 +204,6 @@ record 是语言级 final 类，自动生成全参构造、访问器（`x()` 而
 > [!question]- 答案（先默背，再展开）
 > **一句话**：无任何同步措施，并发 put 会丢数据、size 不准、JDK 7 成环死循环；并发要用 ConcurrentHashMap。
 >
-> **骨架**
->
-> 1. JDK 7 头插 + 并发扩容 → 环形链表 → get 死循环
-> 2. JDK 8 尾插不再成环，但仍丢数据（同桶后写覆盖）
-> 3. size 是普通 int 自增，非原子，计数不准
-> 4. 扩容时 table 替换与迁移非原子，读到半迁移状态
-> 5. 快速失败：迭代器 modCount 校验抛 CME
->
 > **细节**
 >
 > - JDK 7 的头插法 + 并发扩容会形成环形链表，之后 get 死循环，CPU 打满
@@ -317,15 +222,6 @@ record 是语言级 final 类，自动生成全参构造、访问器（`x()` 而
 
 > [!question]- 答案（先默背，再展开）
 > **一句话**：CAS + synchronized：空桶 CAS 写，非空只锁桶头，table 用 volatile，size 分段累加。
->
-> **骨架**
->
-> 1. 1.7 是 Segment 分段锁（默认 16 段），1.8 去掉 Segment
-> 2. 读：get 不加锁，volatile 读 table 与 Node.val
-> 3. 写：CAS 抢空桶，非空 `synchronized (f)` 锁桶首
-> 4. 扩容：ForwardingNode 标记 + `helpTransfer` 多线程协助
-> 5. 迭代器弱一致：不抛 CME，但不保证最新数据
-> 6. 不允许 null key / null value
 >
 > **细节**
 >
@@ -349,15 +245,6 @@ record 是语言级 final 类，自动生成全参构造、访问器（`x()` 而
 > [!question]- 答案（先默背，再展开）
 > **一句话**：七个参数：核心数、最大数、存活时间 + 单位、任务队列、线程工厂、拒绝策略；队列满才扩到最大数。
 >
-> **骨架**
->
-> 1. corePoolSize：常驻线程数，空闲也不回收
-> 2. maximumPoolSize：队列满后才扩到该上限
-> 3. keepAliveTime：超出核心数的线程空闲多久回收
-> 4. workQueue：ArrayBlockingQueue 有界推荐，Linked 无界危险
-> 5. threadFactory：自定义线程名，便于排查
-> 6. handler：拒绝策略
->
 > **细节**
 >
 > - corePoolSize：常驻线程数，即使空闲也不回收（除非 `allowCoreThreadTimeOut(true)`）
@@ -378,16 +265,6 @@ Executors 的 newFixedThreadPool / newSingleThreadExecutor 用无界 LinkedBlock
 > [!question]- 答案（先默背，再展开）
 > **一句话**：核心线程未满就新建核心线程，否则入队；入队失败且未到最大数就新建非核心线程，再不行走拒绝策略。
 >
-> **骨架**
->
-> 1. 线程数 < 核心数 → 新建核心线程执行
-> 2. 否则尝试入队
-> 3. 入队成功则等空闲线程取
-> 4. 队列满且线程数 < 最大数 → 新建非核心线程
-> 5. 还不行 → 拒绝策略
-> 6. 无界队列让 4、5 永不触发，maximumPoolSize 形同虚设
-> 7. 核心线程 `poll()` 阻塞，非核心 `poll(keepAliveTime)` 超时回收
->
 > **细节**
 >
 > - 顺序口诀：核心线程 → 队列 → 扩容到最大 → 拒绝
@@ -405,14 +282,6 @@ ThreadPoolExecutor 把线程包成 Worker extends AQS，runWorker 里是 while (
 
 > [!question]- 答案（先默背，再展开）
 > **一句话**：CPU 密集型取 N+1，IO 密集型取 N × (1 + W/C)，最终以压测和监控为准。
->
-> **骨架**
->
-> 1. 纯计算 N+1，线程多了只增上下文切换
-> 2. IO 等待型可远大于核数，2N ~ 4N 常见
-> 3. 精确口径 `N × (1 + W/C)`，等待占 90% 即 10N
-> 4. 还受下游承载限制（DB 连接池、对方接口 QPS）
-> 5. 核心与最大设成一样，队列按可接受延迟给
 >
 > **细节**
 >
@@ -432,14 +301,6 @@ ThreadPoolExecutor 把线程包成 Worker extends AQS，runWorker 里是 while (
 
 > [!question]- 答案（先默背，再展开）
 > **一句话**：monitorenter/monitorexit 指令 + Mark Word + Monitor；锁升级 偏向 → 轻量 → 重量，只升不降。
->
-> **骨架**
->
-> 1. 修饰实例方法锁 this，静态方法锁 Class，代码块锁指定对象
-> 2. 偏向锁：Mark Word 记线程 ID，后续进入免 CAS（JDK 18 移除）
-> 3. 轻量级锁：栈帧 Lock Record + CAS 指向，失败自旋
-> 4. 重量级锁：膨胀为 ObjectMonitor，进 EntryList 阻塞
-> 5. 可重入：Monitor 的 owner + recursions 计数
 >
 > **细节**
 >
@@ -461,14 +322,6 @@ ThreadPoolExecutor 把线程包成 Worker extends AQS，runWorker 里是 while (
 > [!question]- 答案（先默背，再展开）
 > **一句话**：保证可见性与有序性、不保证原子性，靠内存屏障实现，写时刷主存并让其他 CPU 缓存行失效。
 >
-> **骨架**
->
-> 1. 可见性：读强制从主存读，写强制刷主存
-> 2. 有序性：禁止 volatile 写前、读后的重排，即 happens-before 传递链
-> 3. 用途 1：状态标志位，一个线程改另一个立刻看到
-> 4. 用途 2：DCL 单例的 instance 必须 volatile
-> 5. 不原子：`i++` 是读-改-写三步，要用 AtomicInteger
->
 > **细节**
 >
 > - 可见性：读 volatile 变量强制从主存读，写强制刷主存，绕过 CPU 缓存不一致
@@ -489,15 +342,6 @@ ThreadPoolExecutor 把线程包成 Worker extends AQS，runWorker 里是 while (
 > [!question]- 答案（先默背，再展开）
 > **一句话**：JMM 是线程与主内存交互的规范，线程有私有工作内存；happens-before 是判断可见性与可重排的规则集。
 >
-> **骨架**
->
-> 1. 程序顺序：同线程内前面的操作 hb 后面的操作
-> 2. 监视器锁：解锁 hb 后续对同一锁的加锁
-> 3. volatile：对变量的写 hb 后续对该变量的读
-> 4. 线程启动：`Thread.start()` hb 新线程中任何操作
-> 5. 线程终止：线程中所有操作 hb 其他线程检测到它终止
-> 6. 传递性：A hb B，B hb C ⇒ A hb C
->
 > **细节**
 >
 > - 程序顺序规则：同一线程内，前面的操作 happens-before 后面的操作
@@ -517,15 +361,6 @@ ThreadPoolExecutor 把线程包成 Worker extends AQS，runWorker 里是 while (
 
 > [!question]- 答案（先默背，再展开）
 > **一句话**：CAS（Compare And Swap）：V `==` A 才改成 B，否则重试；ABA 用版本号，自旋失败耗 CPU。
->
-> **骨架**
->
-> 1. 三操作数：内存值 V、期望值 A、新值 B
-> 2. 优点：无锁无阻塞无上下文切换，适合竞争不激烈的计数
-> 3. 缺点 1 ABA：`AtomicStampedReference` / `AtomicMarkableReference`
-> 4. 缺点 2 自旋耗 CPU，竞争激烈不如锁
-> 5. 缺点 3 只能保证一个变量的原子性
-> 6. 应用：AtomicInteger、CHM 空桶写入、AQS 的 state
 >
 > **细节**
 >
@@ -548,15 +383,6 @@ ThreadPoolExecutor 把线程包成 Worker extends AQS，runWorker 里是 while (
 > [!question]- 答案（先默背，再展开）
 > **一句话**：AQS = volatile state + CLH 队列；抢不到锁的包成 Node 排队，park/unpark 阻塞唤醒。
 >
-> **骨架**
->
-> 1. 独占：`tryAcquire` CAS 把 state 从 0 改成 1，失败入队 park
-> 2. 释放：state--，减到 0 唤醒队首
-> 3. 共享：`tryAcquireShared`，state 表示剩余许可数
-> 4. 重入：state 递增，exclusiveOwnerThread 记录持有者
-> 5. 公平：`hasQueuedPredecessors()` 判断有没有更早的等待者
-> 6. 模板方法：子类只实现 tryAcquire / tryRelease
->
 > **细节**
 >
 > - AQS（AbstractQueuedSynchronizer）= volatile int state + CLH 双向队列，抢不到的线程包成 Node 排队
@@ -577,14 +403,6 @@ ThreadPoolExecutor 把线程包成 Worker extends AQS，runWorker 里是 while (
 > [!question]- 答案（先默背，再展开）
 > **一句话**：Thread 自带 ThreadLocalMap，key 弱引用 value 强引用；key 回收后 value 随线程存活即泄漏。
 >
-> **骨架**
->
-> 1. 结构：Thread → ThreadLocalMap → `Entry[]`
-> 2. key 用弱引用：ThreadLocal 无外部引用时可被 GC 回收
-> 3. 泄漏链：key 为 null，value 强引用 + Entry 挂在线程 map 上
-> 4. 兜底：get/set/remove 探测式清理，但不保证及时
-> 5. 正确用法：try/finally 里 remove()，线程池尤其必做
->
 > **细节**
 >
 > - 结构：Thread → ThreadLocalMap → `Entry[]` (WeakReference\<ThreadLocal\>, value)
@@ -603,15 +421,6 @@ ThreadPoolExecutor 把线程包成 Worker extends AQS，runWorker 里是 while (
 
 > [!question]- 答案（先默背，再展开）
 > **一句话**：`supplyAsync` 起任务、`then*` 编排、`allOf` 聚合；默认 commonPool，IO 任务要传池。
->
-> **骨架**
->
-> 1. `thenApply` 同步转换，`thenApplyAsync` 切到线程池
-> 2. `thenCompose` 扁平化嵌套 CompletableFuture（类 flatMap）
-> 3. `thenCombine` 合并两个独立结果
-> 4. `allOf` 返 `CompletableFuture<Void>`，结果要自己遍历 join()
-> 5. `exceptionally` 给兜底值，`handle` 成功失败都执行
-> 6. 默认池并行度 = CPU 核数 - 1，IO 阻塞会拖垮全局
 >
 > **细节**
 >
@@ -643,15 +452,6 @@ ThreadPoolExecutor 把线程包成 Worker extends AQS，runWorker 里是 while (
 > [!question]- 答案（先默背，再展开）
 > **一句话**：JDK 21 的虚拟线程由 JVM 调度到少量载体线程，阻塞时让出，用同步写法获得接近异步的吞吐。
 >
-> **骨架**
->
-> 1. 成本：创建约几百字节到几 KB，可开百万级
-> 2. 平台线程受限于 OS，几千个就吃紧
-> 3. 适用：IO 密集型（HTTP、DB、文件），代码保持同步风格
-> 4. 不适用：CPU 密集型，多一层调度开销
-> 5. pinning：synchronized 块内阻塞、native 调用会钉住载体线程
-> 6. ThreadLocal 数量大时内存放大；混合负载要 Semaphore 限流
->
 > **细节**
 >
 > - 调度：由少量「载体线程」（ForkJoinPool）调度，阻塞时自动让出
@@ -681,15 +481,6 @@ ThreadPoolExecutor 把线程包成 Worker extends AQS，runWorker 里是 while (
 > [!question]- 答案（先默背，再展开）
 > **一句话**：五个区里堆和方法区线程共享，PC、虚拟机栈、本地方法栈线程私有；堆是 GC 主战场。
 >
-> **骨架**
->
-> 1. 共享：堆 + 方法区（JDK 8 起是堆外元空间）
-> 2. 私有：程序计数器、虚拟机栈、本地方法栈
-> 3. PC 唯一不会 OOM，线程切换靠它恢复位置
-> 4. 栈帧 = 局部变量表 + 操作数栈 + 动态链接 + 方法出口
-> 5. 堆 = Eden + 两个 Survivor + 老年代
-> 6. 方法区：JDK 7 永久代 → JDK 8 元空间（本地内存）
->
 > **细节**
 >
 > - 程序计数器（PC）：记录当前线程执行到哪条字节码，唯一不会 OOM 的区域；线程切换后靠它恢复执行位置。
@@ -708,15 +499,6 @@ ThreadPoolExecutor 把线程包成 Worker extends AQS，runWorker 里是 while (
 
 > [!question]- 答案（先默背，再展开）
 > **一句话**：用可达性分析，从 GC Roots 遍历引用链，不可达才可回收；根包括栈、静态、常量、JNI、活跃线程。
->
-> **骨架**
->
-> 1. 可达性分析：从 GC Roots 出发遍历引用链
-> 2. 根：虚拟机栈局部变量、静态属性、常量、JNI 引用
-> 3. 根还包括活跃线程、同步锁持有的对象
-> 4. 不用引用计数：解决不了循环引用，且有计数开销
-> 5. 不可达也要两次标记，`finalize()` 给一次自救（已废弃）
-> 6. 四种引用：强、软（缓存）、弱（ThreadLocalMap）、虚
 >
 > **细节**
 >
@@ -738,15 +520,6 @@ key 弱引用让无外部引用的 ThreadLocal 可被回收、避免 key 泄漏�
 > [!question]- 答案（先默背，再展开）
 > **一句话**：三种基础算法：标记-清除有碎片、复制无碎片但费一半空间、标记-整理无碎片但移动贵，分代套用。
 >
-> **骨架**
->
-> 1. 标记-清除：标记存活 → 清除，简单但有碎片，CMS 用
-> 2. 复制：存活复制到另一半，无碎片、分配快，费空间
-> 3. 标记-整理：向一端移动再清理，无碎片、停顿长
-> 4. 分代假说：绝大多数对象朝生夕死 → 新生代用复制
-> 5. Eden : S0 : S1 = 8 : 1 : 1，只浪费 10%
-> 6. 两个 Survivor 轮换，保证 Eden 每次能用满
->
 > **细节**
 >
 > - 标记-清除：标记存活 → 清除垃圾；实现简单、不移动对象；但产生内存碎片、标记与清除效率低；CMS 使用。
@@ -767,16 +540,6 @@ key 弱引用让无外部引用的 ThreadLocal 可被回收、避免 key 泄漏�
 > [!question]- 答案（先默背，再展开）
 > **一句话**：分三代：新生代收集器、CMS（废弃）、G1（JDK 9 起默认）、ZGC/Shenandoah（亚毫秒停顿）。
 >
-> **骨架**
->
-> 1. 新生代：Serial / ParNew / Parallel Scavenge
-> 2. Parallel 吞吐优先，是 JDK 8 的默认组合
-> 3. CMS：并发标记清除，低停顿但碎片，JDK 9 废弃
-> 4. G1：Region 化，按回收收益优先，可预测停顿
-> 5. ZGC：染色指针 + 读屏障，并发标记与转移
-> 6. Shenandoah 同为低延迟；JDK 9+ 默认 G1
-> 7. 大堆低延迟上 ZGC，别再答「线上用 CMS」
->
 > **细节**
 >
 > - Serial：单线程，Stop-The-World，客户端模式或小内存场景。
@@ -796,14 +559,6 @@ G1 是 Region 化 + 标记-整理，不像 CMS 整堆标记-清除那样碎片�
 
 > [!question]- 答案（先默背，再展开）
 > **一句话**：加载→验证→准备→解析→初始化；双亲委派是收到请求先交父加载器，父加载不了才自己加载。
->
-> **骨架**
->
-> 1. 五个阶段：加载、验证、准备、解析、初始化
-> 2. 准备赋零值，初始化才赋真值（`<clinit>`）
-> 3. 加载器：Bootstrap → Platform → Application → 自定义
-> 4. 双亲委派：先委派父加载器，父加载不了才自己加载
-> 5. 价值：核心类库不被篡改、类只被加载一次
 >
 > **细节**
 >
@@ -826,15 +581,6 @@ G1 是 Region 化 + 标记-整理，不像 CMS 整堆标记-清除那样碎片�
 
 > [!question]- 答案（先默背，再展开）
 > **一句话**：常见堆、元空间、GC overhead、无法建线程、直接内存五类；定位靠留现场 + 堆转储 + MAT 找引用链。
->
-> **骨架**
->
-> 1. 五类 OOM：heap space、Metaspace、GC overhead
-> 2. 还有 native thread 溢出、Direct buffer 溢出
-> 3. 第一步留现场：`-XX:+HeapDumpOnOutOfMemoryError`
-> 4. 第二步 `jmap -dump` 导出、`jmap -histo` 看直方图
-> 5. 第三步 MAT：Dominator Tree、Path to GC Roots
-> 6. 高频成因：静态集合无限增长、ThreadLocal 没 remove
 >
 > **细节**
 >
@@ -860,14 +606,6 @@ OOM 是结果，泄漏是原因之一（对象该回收却回收不掉，逐渐�
 > [!question]- 答案（先默背，再展开）
 > **一句话**：jps 找进程、jstat 看 GC、jmap 看对象、jstack 看线程，Arthas 查链路。
 >
-> **骨架**
->
-> 1. `jps` 看进程，`jstat -gcutil` 看 GC 频率与各代占用
-> 2. `jmap` 导堆与对象直方图，`jstack` 看线程栈
-> 3. `jcmd` 是新统一入口，Arthas 是线上排查神器
-> 4. CPU 100%：top → top -Hp → printf %x → jstack
-> 5. 线上别轻易 `jmap -dump`（STW 久），优先 `jcmd`
->
 > **细节**
 >
 > - `jstat -gcutil <pid> 1000 10`：每秒一次，看 YGC/FGC 次数、GCT 总耗时、O（老年代使用率）。
@@ -889,16 +627,6 @@ OOM 是结果，泄漏是原因之一（对象该回收却回收不掉，逐渐�
 > [!question]- 答案（先默背，再展开）
 > **一句话**：实例化 → 属性填充 → Aware → 初始化前后置处理（AOP 在此生成代理）→ 使用 → 销毁回调。
 >
-> **骨架**
->
-> 1. 四步主干：实例化 → 属性赋值 → 初始化 → 销毁
-> 2. 初始化三回调：`@PostConstruct` → `afterPropertiesSet`
-> 3. 再到 `init-method`；销毁顺序对称
-> 4. `BeanPostProcessor` 对所有 Bean 生效，AOP 靠它生成代理
-> 5. `BeanFactoryPostProcessor` 实例化前改 BeanDefinition
-> 6. Aware 拿容器自身；单例启动时创建，原型每次 getBean
-> 7. 销毁只对单例生效
->
 > **细节**
 >
 > - 完整顺序：实例化 → 属性填充 → Aware 回调 → `BeanPostProcessor.postProcessBeforeInitialization` → `@PostConstruct` → `InitializingBean.afterPropertiesSet` → `init-method` → `BeanPostProcessor.postProcessAfterInitialization`（AOP 代理在这里生成）→ 使用 → `@PreDestroy` → `DisposableBean.destroy` → `destroy-method`。
@@ -919,16 +647,6 @@ OOM 是结果，泄漏是原因之一（对象该回收却回收不掉，逐渐�
 > [!question]- 答案（先默背，再展开）
 > **一句话**：三级缓存：一级成品、二级半成品、三级 ObjectFactory；A 提前暴露工厂，B 依赖时取到并打破循环。
 >
-> **骨架**
->
-> 1. 一级 `singletonObjects` 放成品
-> 2. 二级 `earlySingletonObjects` 放提前暴露的半成品/代理
-> 3. 三级 `singletonFactories` 放 ObjectFactory
-> 4. A 实例化后把工厂放三级，B 依赖时取并升级到二级
-> 5. 三级的意义：延迟决定是否生成 AOP 代理
-> 6. 只支持 singleton + setter/字段注入
-> 7. 构造器注入、prototype 不支持；Boot 2.6+ 默认禁止
->
 > **细节**
 >
 > - 为什么需要三级而不是两级：如果 A 需要 AOP 代理，B 拿到的必须是代理对象而不是原始对象；三级缓存的 ObjectFactory 提供了「延迟决定是否生成代理」的能力，只有在真的发生循环依赖时才提前调 `getEarlyBeanReference` 生成代理。
@@ -948,14 +666,6 @@ OOM 是结果，泄漏是原因之一（对象该回收却回收不掉，逐渐�
 > [!question]- 答案（先默背，再展开）
 > **一句话**：AOP 靠动态代理：有接口用 JDK Proxy，无接口用 CGLIB 生成子类，Boot 2 起统一 CGLIB。
 >
-> **骨架**
->
-> 1. JDK 代理：`Proxy` + `InvocationHandler`，只能代理接口方法
-> 2. CGLIB：生成子类做字节码增强，不能代理 final 类/方法
-> 3. Boot 2.x 起 `proxyTargetClass=true`，统一 CGLIB
-> 4. 通知：`@Before`/`@After`/`@AfterReturning`/`@AfterThrowing`/`@Around`
-> 5. Spring AOP 运行期织入；AspectJ 编译期/加载期，能力更强
->
 > **细节**
 >
 > - JDK 代理限制：只能代理接口方法，代理对象与目标对象不是同一类型（不能强转成实现类）。
@@ -973,15 +683,6 @@ OOM 是结果，泄漏是原因之一（对象该回收却回收不掉，逐渐�
 
 > [!question]- 答案（先默背，再展开）
 > **一句话**：七种传播行为，常用三个：REQUIRED 加入或新建、REQUIRES_NEW 独立、NESTED 存盘。
->
-> **骨架**
->
-> 1. `REQUIRED`（默认）：有则加入，无则新建
-> 2. `REQUIRES_NEW`：挂起外层，新建独立事务
-> 3. `NESTED`：建 savepoint 子事务，外层回滚连带
-> 4. `SUPPORTS` 加入/不用；`NOT_SUPPORTED` 挂起
-> 5. `MANDATORY` 无事务抛异常；`NEVER` 有事务抛异常
-> 6. REQUIRES_NEW 占两个连接，嵌套深易耗尽连接池
 >
 > **细节**
 >
@@ -1006,15 +707,6 @@ REQUIRES_NEW 是两个独立事务（两个连接），互不影响；NESTED 是
 > [!question]- 答案（先默背，再展开）
 > **一句话**：六个高频失效点：自调用、非 public、异常被 catch、受检异常、类非 Spring 管理、引擎不支持事务。
 >
-> **骨架**
->
-> 1. 同类内部方法直接调用，不走代理
-> 2. 方法不是 public（CGLIB 下 private/final 无法代理）
-> 3. 异常被自己 catch 了没抛出
-> 4. 抛受检异常：默认只回滚 `RuntimeException`/`Error`
-> 5. 类没被 Spring 管理（自己 new 的）
-> 6. 数据库引擎不支持事务（MyISAM）
->
 > **细节**
 >
 > - 显式指定回滚异常：`@Transactional(rollbackFor = Exception.class)`，这是写业务代码的标配。
@@ -1032,16 +724,6 @@ Spring 约定：受检异常多表示可预期的业务分支（如余额不足�
 
 > [!question]- 答案（先默背，再展开）
 > **一句话**：启动类注解触发读 imports 文件，再按 `@Conditional` 条件筛选注册 Bean。
->
-> **骨架**
->
-> 1. 入口：`@SpringBootApplication` 里的 `@EnableAutoConfiguration`
-> 2. `@Import(AutoConfigurationImportSelector.class)`
-> 3. 读各 jar 的 `AutoConfiguration.imports` 文件
-> 4. `@ConditionalOnClass`：类路径有才生效
-> 5. `@ConditionalOnMissingBean`：用户没定义才生效
-> 6. `@ConditionalOnProperty`：配置开关
-> 7. 自定义 starter = 配置类 + imports + 属性类
 >
 > **细节**
 >
@@ -1063,14 +745,6 @@ Spring 约定：受检异常多表示可预期的业务分支（如余额不足�
 
 > [!question]- 答案（先默背，再展开）
 > **一句话**：Filter 拦所有请求、最早；Interceptor 在 MVC 内有 HandlerMethod；AOP 只管方法。
->
-> **骨架**
->
-> 1. Filter：Servlet 规范，拦所有请求（含静态资源），最早
-> 2. Interceptor：MVC 层、Handler 前后，能拿 HandlerMethod
-> 3. AOP：方法级，拦任意 Bean 方法，不限 Web 请求
-> 4. 顺序：Filter → preHandle → AOP → Controller
-> 5. 鉴权常放拦截器/AOP：能拿注解与方法参数
 >
 > **细节**
 >
@@ -1096,15 +770,6 @@ Filter 只有 `HttpServletRequest`，拿不到方法与注解（如 `@RequireRol
 > [!question]- 答案（先默背，再展开）
 > **一句话**：`#{}` 是预编译占位符变 `?`、能防注入；`${}` 是字符串直拼、有注入风险；能用 `#{}` 就用。
 >
-> **骨架**
->
-> 1. `#{}` → `?` + PreparedStatement，防 SQL 注入
-> 2. `${}` 原样拼进 SQL，有注入风险
-> 3. `#{}` 按参数类型做 JDBC 推断，字符串自动加引号
-> 4. `#{}` 可指定 `javaType`/`jdbcType`/`typeHandler`
-> 5. `${}` 只用于表名、列名、ORDER BY、LIMIT 偏移
-> 6. 用 `${}` 必须在 Java 层做白名单校验
->
 > **细节**
 >
 > - `#{}` 会按参数类型做 JDBC 类型推断，字符串自动加引号；`${}` 不加引号，所以字符串要自己写 `'${xxx}'`。
@@ -1124,15 +789,6 @@ Filter 只有 `HttpServletRequest`，拿不到方法与注解（如 `@RequireRol
 > [!question]- 答案（先默背，再展开）
 > **一句话**：一级是 SqlSession 级、默认开；二级是 namespace 级、默认关，跨 SqlSession 共享但易脏。
 >
-> **骨架**
->
-> 1. 一级：SqlSession 级，默认开，`PerpetualCache` + HashMap
-> 2. 二级：namespace 级，默认关，需 `cacheEnabled` + `<cache/>`
-> 3. 一级失效：关闭、任意写、`clearCache()`、事务提交/回滚
-> 4. 二级脏读：跨 namespace 的写不清别的 namespace
-> 5. 生产基本不开二级，改用 Redis 自己控制
-> 6. Spring 无事务时每次查询新 SqlSession，一级等于没有
->
 > **细节**
 >
 > - 开启与命中：一级默认开，同一 SqlSession 内相同 SQL 与参数命中；二级需 `cacheEnabled=true` + Mapper 里加 `<cache/>` 才生效，跨 SqlSession 共享。
@@ -1151,16 +807,6 @@ Spring 用 SqlSessionTemplate 管 SqlSession，同一事务内复用、一级缓
 
 > [!question]- 答案（先默背，再展开）
 > **一句话**：MyBatis 插件 PageHelper 拦 `Executor.query`，先 count 再按方言 LIMIT。
->
-> **骨架**
->
-> 1. 拦截 `Executor.query`，参数放 ThreadLocal
-> 2. 先执行 `SELECT COUNT(*)` 得到总数
-> 3. 按数据库方言改写原 SQL 加上 LIMIT
-> 4. 关键类：`PageInterceptor`、`Page`、`PageInfo`
-> 5. 坑：`startPage` 必须紧跟第一条查询
-> 6. 坑：复杂 SQL 的 count 慢或不准，可关自动 count
-> 7. 坑：ThreadLocal 残留会污染后续请求
 >
 > **细节**
 >
@@ -1184,15 +830,6 @@ Spring 用 SqlSessionTemplate 管 SqlSession，同一事务内复用、一级缓
 > [!question]- 答案（先默背，再展开）
 > **一句话**：B+ 树非叶子只存键，扇出大、树矮、IO 少；叶子用双向链表相连，范围查询顺序扫描。
 >
-> **骨架**
->
-> 1. 非叶子只存键 → 单页约 1170 项，扇出极大、树更矮
-> 2. 3 层可支撑约 2000 万行，查一行只要 3 次磁盘 IO
-> 3. 叶子存整行（聚簇）或主键（二级），且双向链表相连
-> 4. 哈希：等值 $O(1)$，不支持范围、排序、最左前缀
-> 5. 红黑树：每节点只存一个键，树高 $\log_2 n$，千万行要 20 多层
-> 6. B 树：非叶子也存数据，扇出小、树更高，范围查询要反复回溯
->
 > **细节**
 >
 > - 对比哈希索引：等值查询 $O(1)$ 很快，但不支持范围查询、排序、最左前缀，还会因冲突退化
@@ -1213,15 +850,6 @@ Spring 用 SqlSessionTemplate 管 SqlSession，同一事务内复用、一级缓
 > [!question]- 答案（先默背，再展开）
 > **一句话**：聚簇索引叶子存整行、一表一个；二级索引叶子存索引列 + 主键，要整行就得回表。
 >
-> **骨架**
->
-> 1. 聚簇索引 = 主键索引，叶子存整行，一张表只有一个
-> 2. 选主键顺序：主键 → 第一个非空唯一索引 → 隐式 6 字节 row_id
-> 3. 二级索引叶子存「索引列 + 主键值」
-> 4. 回表 = 一次二级索引查询 + N 次聚簇索引查询（随机 IO）
-> 5. 避免回表：覆盖索引，或直接用主键查询
-> 6. MyISAM 非聚簇：索引与数据分离，叶子存行地址
->
 > **细节**
 >
 > - InnoDB 必须有聚簇索引：有主键用主键；没主键找第一个非空唯一索引；都没有则隐式生成 6 字节 row_id
@@ -1241,15 +869,6 @@ Spring 用 SqlSessionTemplate 管 SqlSession，同一事务内复用、一级缓
 > [!question]- 答案（先默背，再展开）
 > **一句话**：查询要的列全在索引里、不用回表就是覆盖索引，EXPLAIN 的 Extra 出现 `Using index` 即命中。
 >
-> **骨架**
->
-> 1. 定义：需要的列全部能从索引取到，无需回表
-> 2. 判断：EXPLAIN 的 Extra 出现 `Using index`
-> 3. 例：`idx_name_age` 查 `name, age` 覆盖
-> 4. 价值：省回表，减少随机 IO 与锁竞争
-> 5. 坑：`SELECT *` 几乎不可能覆盖索引
-> 6. 区分：`Using index` 覆盖，ICP 仍会回表
->
 > **细节**
 >
 > - 例子：`idx_name_age(name, age)`，查 `SELECT name, age FROM t WHERE name = 'x'` 就是覆盖索引
@@ -1267,15 +886,6 @@ Spring 用 SqlSessionTemplate 管 SqlSession，同一事务内复用、一级缓
 
 > [!question]- 答案（先默背，再展开）
 > **一句话**：联合索引 (a,b,c) 按 a、b、c 依次排序，条件须从最左列起且不跳列；函数、隐式转换、前导 % 等会让索引失效。
->
-> **骨架**
->
-> 1. (a,b,c) 先按 a、再按 b、再按 c 排序
-> 2. 能用：a、a,b、a,b,c、a+c（c 只靠 ICP 过滤）
-> 3. 不能用：b、c、b,c（跳过最左列）
-> 4. 失效：函数/运算包列、隐式类型转换、`LIKE '%x'` 前导模糊
-> 5. 失效：OR 连非索引列、范围查询之后的列
-> 6. `!=`、`NOT IN` 看优化器成本估算，不能一概而论
 >
 > **细节**
 >
@@ -1299,15 +909,6 @@ Spring 用 SqlSessionTemplate 管 SqlSession，同一事务内复用、一级缓
 > [!question]- 答案（先默背，再展开）
 > **一句话**：看 type/key/rows/Extra/key_len，type 到 index 或 ALL 就该优化。
 >
-> **骨架**
->
-> 1. type：访问类型，衡量好坏，`index`/`ALL` 要优化
-> 2. key：实际用的索引，NULL 说明没走索引
-> 3. rows：预估扫描行数，结合 filtered 估算实际返回
-> 4. Extra：是否回表、排序、临时表
-> 5. key_len：联合索引用到了几列
-> 6. type 序：const 最好、ALL 最差
->
 > **细节**
 >
 > - type 好坏排序：system > const > eq_ref > ref > range > index > ALL。出现 index（全索引扫描）和 ALL（全表扫描）就要优化
@@ -1326,15 +927,6 @@ ALL 读聚簇索引全部叶子页（整行）；index 只读某二级索引全�
 
 > [!question]- 答案（先默背，再展开）
 > **一句话**：A 靠 undo log 回滚，D 靠 redo log 重放，I 靠锁 + MVCC，C 是三者共同保证的目标。
->
-> **骨架**
->
-> 1. A 原子性 → undo log 记录反向操作
-> 2. D 持久性 → redo log（WAL，先写日志再写数据页）
-> 3. I 隔离性 → 锁（行锁/间隙锁）+ MVCC 快照读
-> 4. C 一致性 → 是结果不是机制，由 A、I、D 共同保证
-> 5. redo 是物理日志（某页某偏移改成什么），顺序写、成本低
-> 6. undo 存旧版本，既回滚也供 MVCC 版本链读
 >
 > **细节**
 >
@@ -1356,16 +948,6 @@ InnoDB 按 16KB 页读写，直接改页是随机写；redo 顺序追加，提�
 
 > [!question]- 答案（先默背，再展开）
 > **一句话**：RU 脏读、RC 解脏读、RR 解不可重复读（MySQL 默认）、串行化全解；RR 靠 MVCC + 间隙锁基本消幻读。
->
-> **骨架**
->
-> 1. RU：脏读、不可重复读、幻读都可能
-> 2. RC：解决脏读，仍有不可重复读、幻读
-> 3. RR（InnoDB 默认）：解决不可重复读，幻读基本不可能
-> 4. 串行化：三类全解决，读写加锁、性能最差
-> 5. 脏读 = 读到未提交；不可重复读 = 两次读同一行结果不同
-> 6. 幻读 = 两次范围查询行数不同
-> 7. 默认 RR：历史原因 + statement 复制更安全
 >
 > **细节**
 >
@@ -1390,15 +972,6 @@ RC 每条 SQL 执行完即释放行锁、无间隙锁，并发高但可能幻读
 > [!question]- 答案（先默背，再展开）
 > **一句话**：每行隐藏 DB_TRX_ID 与 DB_ROLL_PTR 串起版本链，ReadView 判断哪个版本可见。
 >
-> **骨架**
->
-> 1. 隐藏列：DB_TRX_ID + DB_ROLL_PTR（版本链指针）
-> 2. 版本链：undo log 把每次修改的旧值串成链表
-> 3. ReadView 四字段：m_ids/min/max/creator
-> 4. 可见性：< min 可见，≥ max 不可见，居中看 m_ids
-> 5. RC 每次 SELECT 新建 ReadView，RR 只第一次建、之后复用
-> 6. 快照读走 MVCC；当前读走锁 + 最新版本
->
 > **细节**
 >
 > - 版本链：undo log 把每次修改的旧值串成链表，DB_ROLL_PTR 就是链指针
@@ -1417,16 +990,6 @@ RC 每条 SQL 执行完即释放行锁、无间隙锁，并发高但可能幻读
 
 > [!question]- 答案（先默背，再展开）
 > **一句话**：行锁分记录锁、间隙锁（仅 RR）、临键锁（记录 + 前间隙，RR 默认单位），另有表级意向锁 IS/IX。
->
-> **骨架**
->
-> 1. 粒度：表锁 / 行锁
-> 2. 记录锁：锁索引记录，如 `WHERE id = 1 FOR UPDATE`
-> 3. 间隙锁：锁开区间 (1,5)，防插入、仅 RR 存在，彼此不互斥
-> 4. 临键锁 = 记录锁 + 前面的间隙锁，左开右闭 (1,5]
-> 5. 意向锁 IS/IX：表级标记，加表锁时快速判断有无行锁
-> 6. 加锁规则：唯一等值命中→记录锁；未命中→间隙锁；范围/非唯一→临键锁
-> 7. 死锁高发：RR 间隙锁 + 不同加锁顺序
 >
 > **细节**
 >
@@ -1449,16 +1012,6 @@ RC 每条 SQL 执行完即释放行锁、无间隙锁，并发高但可能幻读
 > [!question]- 答案（先默背，再展开）
 > **一句话**：redo 管崩溃恢复、undo 管回滚与 MVCC、binlog 管复制备份；两阶段提交保两者一致。
 >
-> **骨架**
->
-> 1. redo：引擎层物理页修改，循环写、固定大小，崩溃恢复
-> 2. undo：引擎层反向逻辑操作，追加写，回滚 + MVCC
-> 3. binlog：Server 层逻辑 SQL/行变更，追加、可归档，复制 + 恢复
-> 4. 2PC：redo prepare → binlog → redo commit
-> 5. 恢复：prepare + binlog 完整→提交，否则回滚
-> 6. 不 2PC 的后果：主库已提交但 binlog 缺失 → 从库丢数据
-> 7. binlog 格式：STATEMENT / ROW（推荐）/ MIXED
->
 > **细节**
 >
 > - redo log：InnoDB 引擎层，物理页修改，循环写、固定大小，作用是崩溃恢复（持久性）
@@ -1480,15 +1033,6 @@ RC 每条 SQL 执行完即释放行锁、无间隙锁，并发高但可能幻读
 
 > [!question]- 答案（先默背，再展开）
 > **一句话**：定位 → EXPLAIN 找 type=ALL、key=NULL 的点 → 优化索引 → 改写 SQL → 改架构。
->
-> **骨架**
->
-> 1. 定位：慢查询日志 / performance_schema / APM
-> 2. EXPLAIN：找 type=ALL、key=NULL、rows 大
-> 3. 索引：加/改联合索引、覆盖索引、消除索引失效
-> 4. SQL：去 `SELECT *`、深分页改游标、拆大事务、IN 改 join
-> 5. 架构：缓存、读写分离、分库分表、异步化
-> 6. 索引优先级：WHERE/JOIN/ORDER BY/GROUP BY 列
 >
 > **细节**
 >
@@ -1513,16 +1057,6 @@ RC 每条 SQL 执行完即释放行锁、无间隙锁，并发高但可能幻读
 > [!question]- 答案（先默背，再展开）
 > **一句话**：`LIMIT 1000000, 10` 要先扫描并丢弃前 100 万行，代价与偏移量成正比；用游标分页或延迟关联。
 >
-> **骨架**
->
-> 1. 慢因：先扫 offset 行再丢弃，只留 10 行
-> 2. 游标：`WHERE id > 上页最大 id LIMIT 10`
-> 3. 延迟关联：子查询用覆盖索引取主键，再 join 回表
-> 4. 延迟关联把 100 万次随机 IO 降为 10 次
-> 5. 游标限制：只能上下页、不能跳页，排序字段须唯一有序
-> 6. 业务兜底：限制最大页码 + 搜索结果上限
-> 7. count 也贵：可缓存总数或用近似值
->
 > **细节**
 >
 > - 优化 ①：游标/延迟关联——`WHERE id > 上一页最大 id ORDER BY id LIMIT 10`
@@ -1543,16 +1077,6 @@ RC 每条 SQL 执行完即释放行锁、无间隙锁，并发高但可能幻读
 
 > [!question]- 答案（先默背，再展开）
 > **一句话**：区分度高的列在前、等值列在前范围/排序列在后、尽量覆盖索引，单表索引控制在 5–6 个。
->
-> **骨架**
->
-> 1. 原则一：区分度高的列在前，过滤掉最多行
-> 2. 原则二：WHERE 等值条件在前，范围/排序列在后
-> 3. 原则三：高频查询尽量走覆盖索引
-> 4. 数量：单表 5–6 个，控制写入放大与空间
-> 5. (a,b,c)：a、b 等值在前、c 排序在最后
-> 6. 区分度近 1 才适合建索引
-> 7. 前缀索引省空间；一个联合索引顶多个单列索引；注意冗余索引
 >
 > **细节**
 >
@@ -1576,15 +1100,6 @@ RC 每条 SQL 执行完即释放行锁、无间隙锁，并发高但可能幻读
 > [!question]- 答案（先默背，再展开）
 > **一句话**：纯内存 + epoll + 单线程免锁免切换 + 高效结构（SDS/跳表/listpack）；单线程只指命令执行。
 >
-> **骨架**
->
-> 1. 纯内存：纳秒级读写，比磁盘快几个数量级
-> 2. epoll：一个线程管大量连接，事件驱动，无「一连接一线程」开销
-> 3. 单线程：无锁、无并发安全问题、CPU 缓存友好、命令天然原子
-> 4. 结构：SDS、跳表、listpack
-> 5. 边界：慢命令阻塞全局（`KEYS *`、大 key `DEL`）
-> 6. 6.0 IO 多线程：只管 socket 读写与协议解析，命令执行仍单线程
->
 > **细节**
 >
 > - 内存操作：数据在内存里，读写耗时是纳秒级，比磁盘快几个数量级
@@ -1603,16 +1118,6 @@ RC 每条 SQL 执行完即释放行锁、无间隙锁，并发高但可能幻读
 
 > [!question]- 答案（先默背，再展开）
 > **一句话**：五基础 String/Hash/List/Set/ZSet + 四扩展 Bitmap/HLL/Geo/Stream。
->
-> **骨架**
->
-> 1. 五种基础：String、Hash、List、Set、ZSet
-> 2. 四扩展：Bitmap、HLL、Geo、Stream
-> 3. String：int/embstr/raw（SDS），缓存/计数/锁
-> 4. Hash：listpack→hashtable；List：→quicklist
-> 5. ZSet→skiplist+dict；Set：intset→hashtable
-> 6. ZSet = 跳表（范围/排序）+ 字典（按成员查分数 $O(1)$）
-> 7. 7.0 起小对象编码统一 listpack（替代 ziplist）
 >
 > **细节**
 >
@@ -1640,16 +1145,6 @@ RC 每条 SQL 执行完即释放行锁、无间隙锁，并发高但可能幻读
 > [!question]- 答案（先默背，再展开）
 > **一句话**：RDB 快照体积小恢复快但会丢最后一段，AOF 追加日志更安全但文件大恢复慢；生产用混合持久化。
 >
-> **骨架**
->
-> 1. RDB：二进制快照，体积小、恢复快、可能丢最后一段
-> 2. AOF：命令追加日志，可配 fsync、更安全、文件大、恢复慢
-> 3. RDB 触发：`BGSAVE`（fork）、`save 900 1`
-> 4. fork 代价：短暂阻塞 + COW 下大量写入内存翻倍
-> 5. AOF fsync：always / everysec（默认）/ no
-> 6. AOF 重写：`BGREWRITEAOF` 用最小命令集，解决膨胀
-> 7. 4.0+ 混合：先 RDB 快照，再重放 AOF 增量
->
 > **细节**
 >
 > - RDB 触发：SAVE（阻塞主线程，禁用）、BGSAVE（fork 子进程）、配置 `save 900 1` 等
@@ -1670,16 +1165,6 @@ RC 每条 SQL 执行完即释放行锁、无间隙锁，并发高但可能幻读
 
 > [!question]- 答案（先默背，再展开）
 > **一句话**：过期删除用惰性 + 定期组合（不保证立即删），内存满按 `maxmemory-policy` 从 8 种策略里淘汰。
->
-> **骨架**
->
-> 1. 惰性删除：访问时检查过期，不访问的 key 永远占内存
-> 2. 定期删除：每 100ms 随机抽查过期 key，耗时不超过 25%
-> 3. 8 种 = 4 策略 × allkeys/volatile
-> 4. LRU 近似：采样 N 个 key 淘汰最久未用
-> 5. LFU：按访问频次淘汰，4.0 引入，抗批量扫描冲掉热点
-> 6. volatile-* 只淘汰有过期时间的 key
-> 7. 生产：纯缓存 allkeys-lru；重要数据 volatile-lru
 >
 > **细节**
 >
@@ -1702,16 +1187,6 @@ RC 每条 SQL 执行完即释放行锁、无间隙锁，并发高但可能幻读
 > [!question]- 答案（先默背，再展开）
 > **一句话**：穿透查不存在的数据、缓存与 DB 都没有；击穿是热点 key 失效；雪崩是大批 key 同时失效。
 >
-> **骨架**
->
-> 1. 穿透：数据不存在，缓存永不命中 → 空值 + 布隆 + 参数校验/限流
-> 2. 击穿：单热点 key 失效瞬间 → 互斥锁重建 / 逻辑过期 / 永不过期
-> 3. 雪崩：大批 key 失效或 Redis 挂 → 随机 TTL + 多级缓存
-> 4. 布隆：说不存在一定准，说存在可能误判；删除困难
-> 5. 互斥锁：`SETNX` 抢锁 → 查 DB 回填 → 重试
-> 6. 逻辑过期：value 存 expireTime，过期打标记异步刷新、返回旧值
-> 7. 兜底：Caffeine 本地缓存挡住绝大部分请求
->
 > **细节**
 >
 > - 穿透：数据不存在、缓存永远不命中 → ① 缓存空值（短 TTL）② 布隆过滤器提前拦截 ③ 接口参数校验、限流
@@ -1733,15 +1208,6 @@ RC 每条 SQL 执行完即释放行锁、无间隙锁，并发高但可能幻读
 > [!question]- 答案（先默背，再展开）
 > **一句话**：首选 Cache Aside：先更新数据库、再删除缓存（不是更新），兜底靠 TTL，强一致用 binlog 订阅异步删。
 >
-> **骨架**
->
-> 1. 首选：Cache Aside，先更新 DB、再删缓存
-> 2. 为什么是删不是更新：并发下更新缓存可能被旧值覆盖
-> 3. 为什么先更库再删：反过来读请求会回填旧值，长期脏数据
-> 4. 延迟双删：更新前删一次、更新后延迟约 500ms 再删
-> 5. binlog：Canal 订阅变更后删缓存，解耦、失败可重试
-> 6. 兜底：缓存设 TTL 自动过期；极高一致走 DB + 本地短 TTL
->
 > **细节**
 >
 > - 为什么是「删」不是「更新」：更新缓存在并发下可能被旧值覆盖（两个线程的写顺序与缓存写入顺序不一致）；删除更简单，下次读自然回源
@@ -1760,16 +1226,6 @@ RC 每条 SQL 执行完即释放行锁、无间隙锁，并发高但可能幻读
 
 > [!question]- 答案（先默背，再展开）
 > **一句话**：`SET NX PX` 原子加锁带过期 + 唯一 value + Lua 校验后删；生产用 Redisson 看门狗。
->
-> **骨架**
->
-> 1. 加锁：`SET key uuid NX PX 30000`，原子且防死锁
-> 2. 唯一 value：防「A 的锁过期被 B 拿到，A 却删了 B 的锁」
-> 3. 释放：Lua 比对 value 再删，保证「判断 + 删除」原子
-> 4. 看门狗：默认 30 秒锁，每 10 秒（1/3）检查业务在跑就续期
-> 5. 可重入：Redisson 用 Hash `{threadId: count}`
-> 6. 主从致命问题：主库加锁未同步就宕机，从库升主后锁丢失
-> 7. 更稳：ZooKeeper/etcd（CP）或数据库唯一索引兜底
 >
 > **细节**
 >
@@ -1793,16 +1249,6 @@ Redlock 向 N 个（常 5 个）独立节点加锁，多数成功且总耗时小
 > [!question]- 答案（先默背，再展开）
 > **一句话**：用 `HINCRBY` 在 Redis 原子累加，定时任务批量刷进 MySQL，刷成功后再扣减增量，失败留到下一轮重试。
 >
-> **骨架**
->
-> 1. 累加：Hash 存 `{id: delta}`，`HINCRBY` 原子加
-> 2. 刷库：定时取增量，批量 `UPDATE views + delta`
-> 3. 扣减：成功后 `HDEL`/`DECRBY` 清掉对应增量
-> 4. 顺序：先累加 → 后批量落库 → 落库成功再扣减
-> 5. 防丢：刷库失败就不扣减，下一轮重试
-> 6. 防重：用 `HINCRBY` 返回值判断本轮增量，或分布式锁保证单任务
-> 7. 展示：Redis 实时值 + MySQL 基准值相加
->
 > **细节**
 >
 > - 为什么不在浏览器每次直接 `UPDATE count = count + 1`：2 万次浏览就是 2 万次行锁更新，热行锁竞争严重、redo log 暴涨；改成 Redis 聚合后 MySQL UPDATE 从 2 万次压到 1 次
@@ -1823,16 +1269,6 @@ Redlock 向 N 个（常 5 个）独立节点加锁，多数成功且总耗时小
 > [!question]- 答案（先默背，再展开）
 > **一句话**：本地 Caffeine 扛超热点、Redis 管全量共享、DB 兜底；关键是本地缓存的一致性与失效广播。
 >
-> **骨架**
->
-> 1. 分层：本地（超热点、省网络）→ Redis（共享/跨实例）→ DB（最终源）
-> 2. 读顺序：本地 → Redis → DB，回填 Redis 再回填本地
-> 3. Caffeine：W-TinyLFU，命中率高于 LRU
-> 4. 本地问题：多实例不共享，一个实例更新后其他实例还是旧值
-> 5. 解法：短 TTL（1–5 秒）或 Redis 发布订阅 / MQ 广播失效
-> 6. 提升原理：进程内内存访问纳秒级，省掉网络往返与序列化
-> 7. 约束：只放极热小数据，`maximumSize` 严控
->
 > **细节**
 >
 > - Caffeine 用 W-TinyLFU 算法，命中率高于 LRU，支持 maximumSize、expireAfterWrite、refreshAfterWrite（异步刷新，避免击穿）
@@ -1851,15 +1287,6 @@ Redlock 向 N 个（常 5 个）独立节点加锁，多数成功且总耗时小
 
 > [!question]- 答案（先默背，再展开）
 > **一句话**：大 key 看 value 体积（String > 10KB），热 key 看 QPS；分别拆 key 与本地缓存。
->
-> **骨架**
->
-> 1. 大 key：String > 10KB 或集合元素 > 5000
-> 2. 热 key：单 key 的 QPS 过高（如秒杀商品）
-> 3. 发现：`--bigkeys`、`MEMORY USAGE`、RDB 分析
-> 4. 大 key 危害：网络阻塞、`DEL` 阻塞主线程、集群倾斜
-> 5. 治理：拆小 key、`HMGET` 分字段、`UNLINK` 删
-> 6. 热 key 治理：本地缓存（最有效）、复制多份随机读、读写分离、限流降级
 >
 > **细节**
 >
@@ -1884,16 +1311,6 @@ Cluster 按 hash slot 分片，大 key 只落一个节点，该节点内存流�
 > [!question]- 答案（先默背，再展开）
 > **一句话**：握手 SYN→SYN+ACK→ACK 双向确认收发能力并同步 ISN；挥手 FIN→ACK→FIN→ACK 因全双工。
 >
-> **骨架**
->
-> 1. 握手三步：`SYN` → `SYN+ACK` → `ACK`
-> 2. 目的：双向确认收发能力 + 同步初始序列号 ISN
-> 3. 挥手四步：`FIN` → `ACK` → `FIN` → `ACK`
-> 4. 中间两次不能合并：收到 FIN 先回 ACK，自己数据发完再发 FIN
-> 5. 主动关闭方进 TIME_WAIT，等 2MSL 后 CLOSED
-> 6. 主动方：FIN_WAIT_1→2→TIME_WAIT→CLOSED
-> 7. 被动方：CLOSE_WAIT→LAST_ACK→CLOSED
->
 > **细节**
 >
 > - 握手：客户端 `SYN=1, seq=x` → 服务端 `SYN=1, ACK=1, seq=y, ack=x+1` → 客户端 `ACK=1, seq=x+1, ack=y+1`
@@ -1913,16 +1330,6 @@ Cluster 按 hash slot 分片，大 key 只落一个节点，该节点内存流�
 > [!question]- 答案（先默背，再展开）
 > **一句话**：TIME_WAIT 保证最后 ACK 能到达对端并让残留报文消散；2MSL 在 Linux 上约 60 秒。
 >
-> **骨架**
->
-> 1. 作用一：最后 ACK 丢失时对端会重发 FIN，此时还能响应
-> 2. 作用二：让本次连接的所有报文在网络消散，不污染复用四元组的新连接
-> 3. 2MSL = 报文最大生存时间的两倍
-> 4. Linux MSL=30 秒，TIME_WAIT 固定 60 秒
-> 5. 危害：占用本地端口（约 6.4 万个），短连接高并发可能耗尽
-> 6. 优化：长连接/连接池（最根本）、`tcp_tw_reuse=1`
-> 7. 禁 `tcp_tw_recycle`（NAT 下出问题，已移除）
->
 > **细节**
 >
 > - MSL（Maximum Segment Lifetime）：报文在网络中的最大存活时间，Linux 内核 `TCP_TIMEWAIT_LEN` 固定为 60 秒（$2 \times 30$ 秒）
@@ -1940,15 +1347,6 @@ Cluster 按 hash slot 分片，大 key 只落一个节点，该节点内存流�
 
 > [!question]- 答案（先默背，再展开）
 > **一句话**：1.1 文本协议有 HTTP 层队头阻塞；2 二进制分帧多路复用解 HTTP 层；3 用 QUIC 解 TCP 层。
->
-> **骨架**
->
-> 1. HTTP/1.1：文本、keep-alive 长连接、管线化，仍有队头阻塞
-> 2. HTTP/2：二进制分帧 + 多路复用 + HPACK 头压缩 + 服务端推送
-> 3. HTTP/2 遗留：TCP 单一有序流，丢包阻塞该连接所有 stream
-> 4. HTTP/3：QUIC over UDP，各流独立，天然多路复用
-> 5. QUIC：内置 TLS 1.3，1-RTT，支持连接迁移
-> 6. 1.1 优化：合并资源（雪碧图/打包）、域名分片（突破 6 连接限制）
 >
 > **细节**
 >
@@ -1969,16 +1367,6 @@ Cluster 按 hash slot 分片，大 key 只落一个节点，该节点内存流�
 > [!question]- 答案（先默背，再展开）
 > **一句话**：HTTPS = HTTP + TLS：证书链验证服务端身份，非对称加密协商出会话密钥，再用对称加密传输数据。
 >
-> **骨架**
->
-> 1. 核心：证书验身份 + 非对称协商密钥 + 对称传数据
-> 2. TLS 1.2 需 2-RTT，1.3 只需 1-RTT（恢复 0-RTT）
-> 3. 流程：ClientHello → ServerHello（含证书）
-> 4. 客户端验证证书 → 用公钥加密预主密钥发送
-> 5. 三随机数算会话密钥 → Finished
-> 6. 为什么对称传数据：非对称（RSA/ECC）开销大只适合协商，AES 快得多
-> 7. 1.3：RSA 换 ECDHE（前向安全），握手合并
->
 > **细节**
 >
 > - TLS 1.2 流程：ClientHello（支持的加密套件 + 随机数）→ ServerHello（选定套件 + 随机数 + 证书）→ 客户端验证证书、用公钥加密预主密钥发送 → 双方用三个随机数算出会话密钥 → ChangeCipherSpec + Finished
@@ -1997,16 +1385,6 @@ Cluster 按 hash slot 分片，大 key 只落一个节点，该节点内存流�
 
 > [!question]- 答案（先默背，再展开）
 > **一句话**：Cookie 是浏览器键值对，Session 是服务端会话，Token 是凭证，JWT 是自包含可验签的 Token。
->
-> **骨架**
->
-> 1. Cookie：浏览器存键值对，同域为主，删 cookie 即注销
-> 2. Session：服务端存状态，客户端只存 sessionId
-> 3. Token：客户端保存，服务端可无状态校验，天然跨域、易水平扩展
-> 4. JWT：`Header.Payload.Signature`，验签即可，不用查库
-> 5. 缺点：无法主动失效、payload 体积大、密钥泄露风险高
-> 6. 缓解：短有效期 + 刷新令牌 + 黑名单/版本号
-> 7. 双 Token：Access 15 分钟 + Refresh 7 天一次性
 >
 > **细节**
 >
@@ -2028,16 +1406,6 @@ Cluster 按 hash slot 分片，大 key 只落一个节点，该节点内存流�
 
 > [!question]- 答案（先默背，再展开）
 > **一句话**：单向流式推送用 SSE（基于 HTTP、自动重连、实现简单），双向实时通信用 WebSocket，别用轮询做实时。
->
-> **骨架**
->
-> 1. 短轮询：客户端拉、实时性差、复杂度最低，适合低频状态
-> 2. 长轮询：客户端拉、实时性中，兼容性好的简单推送
-> 3. SSE：服务端推、`text/event-stream`、自动重连、单向、只文本
-> 4. WebSocket：全双工、独立协议（HTTP 升级）、实时性最好、复杂度高
-> 5. SSE 限制：单向、只文本、1.1 下 6 连接
-> 6. WS 要处理：握手升级、心跳 ping/pong、断线重连、握手鉴权
-> 7. 项目口径：AI 流式回答用 SSE，任务进度与通知用 WebSocket
 >
 > **细节**
 >
@@ -2063,16 +1431,6 @@ Cluster 按 hash slot 分片，大 key 只落一个节点，该节点内存流�
 
 > [!question]- 答案（先默背，再展开）
 > **一句话**：幂等是同一请求执行多次、结果与执行一次相同，靠唯一业务键、幂等 Token、状态机、乐观锁来保证。
->
-> **骨架**
->
-> 1. 天然幂等：查询、`DELETE` 按 id、`PUT`、`SET`
-> 2. 不幂等：`POST`、`balance = balance - 100`
-> 3. 方案 1：幂等 token，先取后校验，`SETNX`/Lua 原子校验并删除
-> 4. 方案 2：唯一索引，捕获 `DuplicateKeyException`
-> 5. 方案 3：状态机只允许合法流转，支付回调必用
-> 6. 方案 4：乐观锁 `WHERE status = 1` 看影响行数
-> 7. MQ：消息唯一 id 去重表，或消费逻辑本身幂等（设置而非累加）
 >
 > **细节**
 >
