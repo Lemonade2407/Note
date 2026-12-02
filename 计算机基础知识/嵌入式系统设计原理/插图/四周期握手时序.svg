@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560">
+  <defs>
+    <marker id="h" markerWidth="12" markerHeight="12" refX="12" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L12,6 L0,12 z" fill="#334155"/>
+    </marker>
+    <marker id="h2" markerWidth="12" markerHeight="12" refX="12" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L12,6 L0,12 z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="560" fill="#fdfdfb"/>
+  <text x="500" y="36" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="23" font-weight="bold" fill="#0f172a">四周期握手：enq / ack 如何完成一次总线事务</text>
+  <text x="500" y="60" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13" fill="#64748b">没有公共时钟也能可靠传输：请求与应答互相等待，四个边沿走完一个来回</text>
+
+  <!-- time grid -->
+  <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4">
+    <line x1="300" y1="80" x2="300" y2="400"/>
+    <line x1="470" y1="80" x2="470" y2="400"/>
+    <line x1="700" y1="80" x2="700" y2="400"/>
+    <line x1="840" y1="80" x2="840" y2="400"/>
+  </g>
+  <text x="300" y="420" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#64748b">t₁</text>
+  <text x="470" y="420" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#64748b">t₂</text>
+  <text x="700" y="420" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#64748b">t₃</text>
+  <text x="840" y="420" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#64748b">t₄</text>
+
+  <!-- labels -->
+  <text x="60" y="116" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#1e3a8a">Enq</text>
+  <text x="60" y="226" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#047857">Ack</text>
+  <text x="60" y="316" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#92400e">Data</text>
+
+  <text x="168" y="95" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#94a3b8">1</text>
+  <text x="168" y="168" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#94a3b8">0</text>
+  <text x="168" y="205" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#94a3b8">1</text>
+  <text x="168" y="278" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#94a3b8">0</text>
+
+  <!-- enq waveform -->
+  <path d="M180,160 H300 V100 H700 V160 H940" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+  <!-- ack waveform -->
+  <path d="M180,270 H470 V210 H840 V270 H940" fill="none" stroke="#059669" stroke-width="2.6"/>
+
+  <!-- data valid -->
+  <rect x="320" y="300" width="370" height="42" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+  <text x="505" y="326" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#92400e">数据在总线上有效（地址 + 数据）</text>
+  <line x1="180" y1="321" x2="320" y2="321" stroke="#fcd34d" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <line x1="690" y1="321" x2="940" y2="321" stroke="#fcd34d" stroke-width="1.4" stroke-dasharray="4 3"/>
+
+  <!-- badges -->
+  <circle cx="300" cy="185" r="12" fill="#2563eb"/>
+  <text x="300" y="190" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">1</text>
+  <circle cx="470" cy="294" r="12" fill="#059669"/>
+  <text x="470" y="299" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">2</text>
+  <circle cx="700" cy="185" r="12" fill="#2563eb"/>
+  <text x="700" y="190" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">3</text>
+  <circle cx="840" cy="294" r="12" fill="#059669"/>
+  <text x="840" y="299" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">4</text>
+
+  <!-- constraint inside plot -->
+  <line x1="300" y1="362" x2="470" y2="362" stroke="#b45309" stroke-width="1.6"/>
+  <polygon points="470,362 458,356 458,368" fill="#b45309"/>
+  <polygon points="300,362 312,356 312,368" fill="#b45309"/>
+  <text x="482" y="366" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11.5" fill="#b45309">≥ 20 ns（enq 有效到 ack 有效，属时序约束）</text>
+
+  <!-- axis -->
+  <line x1="180" y1="390" x2="950" y2="390" stroke="#94a3b8" stroke-width="1.2"/><polygon points="950.0,390.0 938.0,396.0 938.0,384.0" fill="#334155"/>
+  <text x="955" y="394" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#64748b">时间</text>
+
+  <!-- notes -->
+  <rect x="60" y="440" width="880" height="100" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="78" y="464" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13" font-weight="bold" fill="#334155">四个边沿，四步走</text>
+  <text x="78" y="488" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#334155">① 主设备拉高 enq，同时把地址、数据放上总线　② 从设备完成接收后拉高 ack，表示"已收到"</text>
+  <text x="78" y="510" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#334155">③ 主设备看到 ack 后撤销 enq，数据可撤下　④ 从设备看到 enq 撤销后撤销 ack，总线回到空闲</text>
+  <text x="78" y="532" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11.5" fill="#b45309">代价：一个来回四步，延迟大；好处：不需要公共时钟，快慢设备都能对接（异步总线）</text>
+</svg>

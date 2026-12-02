@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="450" viewBox="0 0 1000 450">
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="12" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L12,6 L0,12 z" fill="#334155"/>
+    </marker>
+    <marker id="arrowBack" markerWidth="12" markerHeight="12" refX="12" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L12,6 L0,12 z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="450" fill="#fdfdfb"/>
+  <text x="500" y="36" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="23" font-weight="bold" fill="#0f172a">嵌入式系统设计流程：五个阶段与逐层细化</text>
+  <text x="500" y="61" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13" fill="#64748b">同一个问题被反复问三遍：要做什么 → 用什么部件做 → 做出来是否仍满足成本、速度、功耗</text>
+
+  <!-- phase labels -->
+  <text x="201" y="94" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#94a3b8">问题域（做什么）</text>
+  <text x="585" y="94" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#94a3b8">解空间（怎么做）</text>
+  <text x="873" y="94" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#94a3b8">实现（做出来）</text>
+
+  <!-- boxes -->
+  <g>
+    <rect x="30" y="104" width="150" height="116" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
+    <circle cx="47" cy="121" r="11" fill="#3b82f6"/>
+    <text x="47" y="126" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">1</text>
+    <text x="105" y="148" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="17" font-weight="bold" fill="#1e3a8a">需求分析</text>
+    <text x="105" y="170" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11.5" fill="#334155">用户要什么</text>
+    <text x="105" y="187" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11.5" fill="#334155">功能 / 非功能</text>
+    <text x="105" y="208" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11.5" font-weight="bold" fill="#1d4ed8">产出：需求表</text>
+  </g>
+
+  <g>
+    <rect x="222" y="104" width="150" height="116" rx="10" fill="#ecfeff" stroke="#06b6d4" stroke-width="1.6"/>
+    <circle cx="239" cy="121" r="11" fill="#06b6d4"/>
+    <text x="239" y="126" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">2</text>
+    <text x="297" y="148" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="17" font-weight="bold" fill="#164e63">规格说明</text>
+    <text x="297" y="170" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11.5" fill="#334155">精确描述“做什么”</text>
+    <text x="297" y="187" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11.5" fill="#334155">客户与生产者的合同</text>
+    <text x="297" y="208" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11.5" font-weight="bold" fill="#0e7490">产出：可执行规格</text>
+  </g>
+
+  <g>
+    <rect x="414" y="104" width="150" height="116" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.6"/>
+    <circle cx="431" cy="121" r="11" fill="#22c55e"/>
+    <text x="431" y="126" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">3</text>
+    <text x="489" y="148" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="17" font-weight="bold" fill="#14532d">体系结构</text>
+    <text x="489" y="170" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11.5" fill="#334155">硬件部件 + 软件部件</text>
+    <text x="489" y="187" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11.5" fill="#334155">功能与非功能一起看</text>
+    <text x="489" y="208" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11.5" font-weight="bold" fill="#15803d">产出：软硬件划分</text>
+  </g>
+
+  <g>
+    <rect x="606" y="104" width="150" height="116" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6"/>
+    <circle cx="623" cy="121" r="11" fill="#f59e0b"/>
+    <text x="623" y="126" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">4</text>
+    <text x="681" y="148" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="17" font-weight="bold" fill="#78350f">构件设计</text>
+    <text x="681" y="170" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11.5" fill="#334155">现成的 / 改现成的</text>
+    <text x="681" y="187" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11.5" fill="#334155">/ 从头设计</text>
+    <text x="681" y="208" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11.5" font-weight="bold" fill="#b45309">产出：模块与单元测试</text>
+  </g>
+
+  <g>
+    <rect x="798" y="104" width="150" height="116" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.6"/>
+    <circle cx="815" cy="121" r="11" fill="#ef4444"/>
+    <text x="815" y="126" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">5</text>
+    <text x="873" y="148" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="17" font-weight="bold" fill="#7f1d1d">系统集成</text>
+    <text x="873" y="170" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11.5" fill="#334155">把所有构件装到一起</text>
+    <text x="873" y="187" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11.5" fill="#334155">错误最多的阶段</text>
+    <text x="873" y="208" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11.5" font-weight="bold" fill="#b91c1c">产出：可工作的系统</text>
+  </g>
+
+  <!-- forward arrows -->
+  <line x1="182" y1="162" x2="218" y2="162" stroke="#334155" stroke-width="2"/><polygon points="218.0,162.0 206.0,168.0 206.0,156.0" fill="#334155"/>
+  <line x1="374" y1="162" x2="410" y2="162" stroke="#334155" stroke-width="2"/><polygon points="410.0,162.0 398.0,168.0 398.0,156.0" fill="#334155"/>
+  <line x1="566" y1="162" x2="602" y2="162" stroke="#334155" stroke-width="2"/><polygon points="602.0,162.0 590.0,168.0 590.0,156.0" fill="#334155"/>
+  <line x1="758" y1="162" x2="794" y2="162" stroke="#334155" stroke-width="2"/><polygon points="794.0,162.0 782.0,168.0 782.0,156.0" fill="#334155"/>
+
+  <!-- feedback -->
+  <path d="M873,222 L873,266 L105,266 L105,224" fill="none" stroke="#b45309" stroke-width="1.8" stroke-dasharray="6 4"/><polygon points="105.0,224.0 111.0,236.0 99.0,236.0" fill="#b45309"/>
+  <rect x="290" y="254" width="420" height="24" fill="#fdfdfb"/>
+  <text x="500" y="271" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11.5" fill="#b45309">集成暴露的问题回溯到需求与规格（设计是反复迭代的）</text>
+
+  <!-- legend -->
+  <rect x="30" y="300" width="940" height="132" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="50" y="326" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13" font-weight="bold" fill="#334155">两条并用的路线</text>
+  <text x="50" y="352" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12.5" fill="#475569">自顶向下：抽象 → 细节，逐层分解（需求 → 规格 → 体系结构 → 构件），适合结构清晰、团队分工明确的项目。</text>
+  <text x="50" y="376" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12.5" fill="#475569">自底向上：小构件 → 大系统，先攒库、IP、评估板再向上搭，适合复用成熟件、快速出原型。</text>
+  <text x="50" y="400" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12.5" fill="#0f766e">每一层内部都做三步：analyze 能否满足规格 → refine 细化 → verify 是否仍满足成本 / 速度 / 功耗目标。</text>
+  <text x="50" y="422" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#64748b">注：五个阶段是逻辑划分，实际项目里会来回跳——集成阶段发现的问题往往要改需求或规格，而不是只改代码。</text>
+</svg>

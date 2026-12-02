@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560">
+  <defs>
+    <marker id="c" markerWidth="12" markerHeight="12" refX="12" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L12,6 L0,12 z" fill="#475569"/>
+    </marker>
+    <marker id="cBlue" markerWidth="12" markerHeight="12" refX="12" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L12,6 L0,12 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="560" fill="#fdfdfb"/>
+  <text x="500" y="36" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="23" font-weight="bold" fill="#0f172a">直接映射 Cache：地址怎么拆，行怎么选</text>
+  <text x="500" y="60" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13" fill="#64748b">地址被切成 tag / index / offset 三段：index 选行，tag 认人，offset 在块内定位</text>
+
+  <!-- address bar -->
+  <text x="60" y="96" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12.5" font-weight="bold" fill="#334155">32 位逻辑地址</text>
+  <rect x="60" y="106" width="540" height="48" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="600" y="106" width="160" height="48" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="760" y="106" width="180" height="48" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="330" y="128" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13" font-weight="bold" fill="#1e3a8a">Tag（标记）</text>
+  <text x="330" y="146" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#1e40af">这个块在内存里的"身份证"</text>
+  <text x="680" y="128" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13" font-weight="bold" fill="#92400e">Index（行号）</text>
+  <text x="680" y="146" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#92400e">2 位 → 4 行</text>
+  <text x="850" y="128" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13" font-weight="bold" fill="#166534">Offset（块内偏移）</text>
+  <text x="850" y="146" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#166534">2 位 → 4 字/块</text>
+
+  <!-- index arrow to table -->
+  <path d="M680,154 L680,190 L350,190 L350,222" fill="none" stroke="#d97706" stroke-width="2"/><polygon points="350.0,222.0 344.0,210.0 356.0,210.0" fill="#475569"/>
+  <text x="520" y="182" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11.5" fill="#b45309">用 index 直接选中唯一一行（无需查找）</text>
+
+  <!-- cache table -->
+  <rect x="60" y="220" width="520" height="210" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="60" y="220" width="520" height="38" fill="#f1f5f9"/>
+  <text x="105" y="244" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12.5" font-weight="bold" fill="#334155">行号</text>
+  <text x="190" y="244" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12.5" font-weight="bold" fill="#334155">Valid</text>
+  <text x="300" y="244" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12.5" font-weight="bold" fill="#334155">Tag</text>
+  <text x="450" y="244" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12.5" font-weight="bold" fill="#334155">Data（整个块）</text>
+
+  <line x1="60" y1="258" x2="580" y2="258" stroke="#cbd5e1"/>
+  <line x1="150" y1="220" x2="150" y2="430" stroke="#e2e8f0"/>
+  <line x1="230" y1="220" x2="230" y2="430" stroke="#e2e8f0"/>
+  <line x1="370" y1="220" x2="370" y2="430" stroke="#e2e8f0"/>
+
+  <text x="105" y="282" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#334155">00</text>
+  <text x="190" y="282" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#047857">1</text>
+  <text x="300" y="282" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#334155">1</text>
+  <text x="450" y="282" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#334155">1000</text>
+
+  <text x="105" y="322" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#334155">01</text>
+  <text x="190" y="322" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#047857">1</text>
+  <text x="300" y="322" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#334155">1</text>
+  <text x="450" y="322" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#334155">0001</text>
+
+  <text x="105" y="362" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#334155">10</text>
+  <text x="190" y="362" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#047857">1</text>
+  <text x="300" y="362" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#334155">0</text>
+  <text x="450" y="362" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#334155">0000</text>
+
+  <text x="105" y="402" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#334155">11</text>
+  <text x="190" y="402" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#047857">1</text>
+  <text x="300" y="402" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#334155">1</text>
+  <text x="450" y="402" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#334155">0100</text>
+
+  <text x="60" y="450" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#64748b">上表为访问序列 001,010,011,100,101,111 结束后的状态</text>
+
+  <!-- right card -->
+  <rect x="620" y="220" width="330" height="210" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="640" y="246" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13" font-weight="bold" fill="#334155">命中判断与写策略</text>
+  <text x="640" y="272" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#047857">命中 = Valid 为 1 且 行 Tag == 地址 Tag</text>
+  <text x="640" y="296" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#b91c1c">未命中 → 从主存取整块，覆盖该行</text>
+  <text x="640" y="326" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#334155">写直达 write-through：</text>
+  <text x="652" y="346" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11.5" fill="#475569">同时写 Cache 与主存，简单但写流量大</text>
+  <text x="640" y="372" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#334155">写回 write-back：</text>
+  <text x="652" y="392" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11.5" fill="#475569">只写 Cache 并置脏位，淘汰时才写回</text>
+  <text x="640" y="418" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11.5" fill="#b45309">代价：a[i] 与 b[i] 相差 1024 字 → 同 index 互顶（抖动）</text>
+
+  <!-- bottom -->
+  <rect x="60" y="470" width="890" height="72" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="78" y="494" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12.5" fill="#1e3a8a">平均访问时间：t_av = h · t_cache + (1 − h) · t_main　　（t_main 约 50–60 ns）</text>
+  <text x="78" y="518" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12.5" fill="#1e3a8a">两级 Cache：t_av = h₁·t_L1 + (h₂ − h₁)·t_L2 + (1 − h₂)·t_main，h₂ 是"访问最终在 L2 命中"的累计命中率</text>
+  <text x="78" y="536" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#64748b">未命中的三类原因：强制性（冷启动）、容量不足、冲突（映射到同一行）</text>
+</svg>
